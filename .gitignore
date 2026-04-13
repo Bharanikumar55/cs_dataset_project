@@ -1,0 +1,22 @@
+venv/
+__pycache__/
+*.pyc
+
+# Large data
+dataset_5k/
+dataset_test/
+dataset_test_v2/
+test_edge/
+whisper_data/
+whisper_finetuned/
+
+# Env
+.env
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

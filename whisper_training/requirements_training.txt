@@ -1,0 +1,30 @@
+# ─── Telugu-English Whisper Training Pipeline — Requirements ───────────────
+# Install all with:
+#   pip install -r requirements_training.txt
+
+# ── Core ML stack ─────────────────────────────────────────────────────────
+torch>=2.1.0              # Deep learning backend (install CUDA version separately)
+transformers>=4.40.0      # HuggingFace Transformers (Whisper implementation)
+datasets>=2.19.0          # HuggingFace Datasets (DatasetDict, load_from_disk)
+evaluate>=0.4.2           # WER / CER metrics
+accelerate>=0.29.0        # Required by Seq2SeqTrainer
+
+# ── Audio ─────────────────────────────────────────────────────────────────
+librosa>=0.10.1           # Audio loading, resampling
+soundfile>=0.12.1         # Fast WAV I/O
+jiwer>=3.0.3              # Dependency of evaluate[wer]
+
+# ── Data / utilities ──────────────────────────────────────────────────────
+numpy>=1.26.0
+pandas>=2.1.0
+tqdm>=4.66.0
+
+# ── Optional but recommended ──────────────────────────────────────────────
+tensorboard>=2.16.0       # Live training curves (launch: tensorboard --logdir ./whisper_finetuned/logs)
+# sentencepiece>=0.2.0    # Needed for some tokenizers
+# wandb>=0.17.0           # Weights & Biases experiment tracking (alternative to tensorboard)
+
+# ── Install PyTorch with CUDA (copy the correct command for your GPU) ──────
+# CUDA 12.1:  pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+# CUDA 11.8:  pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+# CPU only:   pip install torch torchvision torchaudio

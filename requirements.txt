@@ -1,0 +1,18 @@
+# Telugu-English Code-Switching Speech Dataset Generator
+# Requirements — install with:
+#   pip install -r requirements.txt
+
+gtts==2.5.1          # Google Text-to-Speech (supports Telugu 'te' and English 'en')
+pydub==0.25.1        # MP3 → WAV conversion + audio segment manipulation
+librosa==0.10.2      # Audio loading, time-stretch, pitch-shift
+soundfile==0.12.1    # Fast WAV saving (libsndfile backend)
+numpy==1.26.4        # Numerical operations for noise/gain augmentation
+pandas==2.2.2        # CSV/DataFrame metadata management
+tqdm==4.66.4         # Progress bars for long loops
+
+# ── Optional (for advanced analysis / notebooks) ──────────────────────────
+# matplotlib==3.9.0       # Plot duration / ratio distributions
+# seaborn==0.13.2         # Heatmaps, violin plots
+# jupyter==1.0.0          # Notebook-based exploration
+# datasets==2.20.0        # Load JSONL manifests as HuggingFace Dataset
+# transformers==4.41.2    # Fine-tune Wav2Vec2 / Whisper baseline
